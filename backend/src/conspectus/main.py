@@ -9,6 +9,7 @@ from fastapi import FastAPI
 from conspectus.api import datasets, health, sources
 from conspectus.catalog import Catalog
 from conspectus.config import ConfigError, Settings, load_sources
+from conspectus.db import create_session_factory, upgrade_database
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -20,13 +21,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-        config_path = (settings or Settings()).sources
+        resolved = settings or Settings()
+        config_path = resolved.sources
         if not config_path.is_file():
             raise ConfigError(
                 f"Source configuration not found: {config_path}. Copy "
                 "sources.example.yaml to sources.yaml or set CONSPECTUS_SOURCES."
             )
         app.state.catalog = Catalog(load_sources(config_path))
+        # Brings the database up to date – created on first start, migrated
+        # after upgrades – before any request can use it.
+        upgrade_database(resolved.database_url)
+        app.state.sessions = create_session_factory(resolved.database_url)
         yield
 
     app = FastAPI(

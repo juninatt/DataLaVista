@@ -28,3 +28,4 @@ Thumbs.db
 
 # Local source configuration
 /backend/sources.yaml
+/backend/data/
