@@ -6,7 +6,7 @@ from importlib.metadata import version
 
 from fastapi import FastAPI
 
-from conspectus.api import datasets, health, sources
+from conspectus.api import dashboards, datasets, health, sources
 from conspectus.catalog import Catalog
 from conspectus.config import ConfigError, Settings, load_sources
 from conspectus.db import create_session_factory, upgrade_database
@@ -44,6 +44,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(health.router)
     app.include_router(sources.router)
     app.include_router(datasets.router)
+    app.include_router(dashboards.router)
     return app
 
 
