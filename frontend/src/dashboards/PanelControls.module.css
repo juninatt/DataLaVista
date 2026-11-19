@@ -1,0 +1,36 @@
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  font-size: var(--font-size-sm);
+}
+
+.controls input {
+  flex: 1;
+  min-width: 8rem;
+}
+
+.controls input,
+.controls select,
+.controls button {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.controls button:not(:disabled) {
+  cursor: pointer;
+}
+
+.controls button:disabled {
+  opacity: 0.4;
+}
+
+.remove {
+  color: var(--color-danger) !important;
+}
