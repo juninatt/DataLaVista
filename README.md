@@ -101,7 +101,7 @@ booleans, but are accepted when a column is explicitly typed `boolean`.
 | Tables   | TanStack Table |
 | Charts   | ECharts, loaded only when a chart is opened |
 | Styling  | CSS Modules and CSS variables (design tokens), light and dark theme |
-| Storage  | SQLite locally, Postgres in the cloud (planned) |
+| Storage  | SQLite via SQLAlchemy, migrations with Alembic; Postgres in the cloud (planned) |
 | Tooling  | uv, ruff, mypy · npm, oxlint, Prettier, Vitest, Testing Library, MSW |
 
 ## Getting started
@@ -143,6 +143,11 @@ Interactive documentation for all endpoints is served at `/docs`.
 | `GET /health` | `{"status": "ok"}` when the service is running |
 | `GET /sources` | All configured sources: `id`, `name`, `description`, `format` |
 | `GET /datasets/{id}` | Columns and rows of one source |
+| `GET /dashboards` | All dashboards: `id`, `name`, `panel_count`, `updated_at` |
+| `POST /dashboards` | Creates a dashboard from a name and a list of panels |
+| `GET /dashboards/{id}` | One dashboard with its panels, in order |
+| `PUT /dashboards/{id}` | Replaces a dashboard's name and all its panels |
+| `DELETE /dashboards/{id}` | Deletes a dashboard |
 
 `/datasets/{id}` accepts `limit` and `offset` for paging; without them all
 rows are returned. `total_rows` always counts every row:
@@ -161,8 +166,8 @@ Errors have the form `{"detail": "..."}`:
 
 | Status | Meaning |
 |--------|---------|
-| `404` | No source with that id – for example after a source was renamed |
-| `422` | The source exists but cannot be read; `detail` names the file, row and column |
+| `404` | No source or dashboard with that id – for a source, for example after it was renamed |
+| `422` | The source exists but cannot be read; `detail` names the file, row and column. For dashboards: invalid input, or a panel referring to a source that does not exist |
 
 A source that cannot be read never affects the others. Data files are read
 on first request and cached until the file changes, so responses stay fast
@@ -200,6 +205,26 @@ buttons next to its name. A chart is configured in the bar above it:
   for the same x, such as many readings per day in a bar chart, give several
   bars. Aggregate in a SQLite `query` until the API supports it.
 
+## Dashboards
+
+A dashboard is a named set of panels; each panel shows one source as a table
+or a chart, at half or full width.
+
+- **Adding panels:** set up a table or chart on a dataset page and choose
+  **Add to dashboard**, then pick an existing dashboard or create a new one.
+  Chart settings are saved with the panel.
+- **Editing:** on a dashboard, **Edit** lets you rename it, change panel
+  titles and widths, move panels up and down and remove them. Changes are
+  saved together with **Save**, or discarded with **Cancel**. The dashboard
+  itself can be deleted from there, after a confirmation.
+- **Ids:** dashboards get a number (`/dashboards/3`) that stays the same when
+  they are renamed.
+- **Missing sources:** a panel whose source no longer exists – for example
+  after renaming it in `sources.yaml` – shows an error of its own; the rest
+  of the dashboard still works. Panels for unknown sources cannot be saved.
+- Charts in panels open in the dataset view, with the same settings, via
+  **Open in dataset view**.
+
 ## Themes
 
 The switch in the header chooses **Light**, **Dark** or **System**. System
@@ -216,6 +241,16 @@ the app is open. The choice is remembered in the browser.
   backgrounds it is used on, in both themes.
 - A small script in `index.html` applies the theme before the app loads, so
   the dark theme never flashes white.
+
+## Data storage
+
+Conspectus stores its own data – currently dashboards – in a SQLite database
+at `backend/data/conspectus.db`, created on first start. The file is local
+and not committed. Set `CONSPECTUS_DATABASE_URL` to use another location or
+database, e.g. `sqlite:////var/lib/conspectus/data.db`.
+
+The database schema is versioned with migrations, which run automatically
+when the application starts, so an existing database is upgraded in place.
 
 ## Configuring sources
 
@@ -277,6 +312,15 @@ uv run mypy              # type check (strict)
 uv add <package>         # add a runtime dependency
 uv add --dev <package>   # add a development dependency
 ```
+
+After changing the tables in `src/conspectus/db/models.py`, create a
+migration and review it before committing:
+
+```bash
+uv run alembic revision --autogenerate -m "describe the change"
+```
+
+A test fails if the tables and the migrations ever disagree.
 
 ### Frontend
 

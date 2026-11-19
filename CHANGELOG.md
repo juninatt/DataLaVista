@@ -7,6 +7,23 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Dashboards: named sets of tables and charts, with half- or full-width
+  panels.
+- **Add to dashboard** on dataset pages saves the current table or chart,
+  including its chart settings, to a new or existing dashboard.
+- Editing dashboards: rename, change panel titles and widths, reorder and
+  remove panels, and delete dashboards after confirmation.
+- API endpoints to list, create, read, replace and delete dashboards.
+- A local database for Conspectus' own data, with migrations that run at
+  startup. Its location is set with `CONSPECTUS_DATABASE_URL`.
+- Navigation between sources and dashboards.
+
+### Changed
+- Tables start at 10 rows per page in dashboard panels; 10 is also offered
+  on dataset pages.
+- Chart grid lines on the x axis follow the theme.
+
 ## [0.8.0] – 2026-11-06
 
 ### Added

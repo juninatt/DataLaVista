@@ -338,3 +338,34 @@ text hard to read.
 **Known limitation:** the preference is per browser. The inline script
 repeats a few lines of the theme logic, since it has to run before the app's
 code; both places are marked to be kept in sync.
+
+## 020 – Dashboards and storage (2026-11-18)
+**Decision:**
+- A dashboard has a name and an ordered list of panels. A panel shows one
+  source as a table or chart, with an optional title and a width (half or
+  full). Chart settings are stored as JSON, in the same shape as in URLs.
+- Panels are added from the dataset page ("Add to dashboard") and edited on
+  the dashboard; there is no separate editor and no drag and drop.
+- Storage uses SQLAlchemy 2.0 with SQLite locally and Alembic migrations,
+  run automatically at startup. The database location is configurable.
+- Dashboards have generated integer ids, independent of their names.
+- The API replaces a dashboard as a whole (`PUT`); there are no per-panel
+  endpoints. The last save wins.
+- Saving a panel for an unknown source is rejected; a panel whose source
+  disappears later shows an error on its own.
+- Fields with defaults are marked required in response schemas, so the
+  generated frontend types match what the API always returns.
+
+**Why:** Reusing the dataset page for setting up panels avoids a second chart
+editor. SQLAlchemy and Alembic are the standard choice in Python, typed, and
+work against both SQLite and PostgreSQL, so moving to the cloud means a new
+URL rather than a rewrite; migrations keep existing data through schema
+changes. Running them at startup suits a local app; a cloud deployment can
+run them as a separate step. Unlike sources, dashboards are renamed in the
+app itself, so their ids must not depend on names. Saving whole dashboards
+keeps the API small and matches how they are edited; with a single user,
+last-save-wins is acceptable. Chart settings change shape with the frontend,
+so they are stored as JSON rather than columns.
+
+**Known limitations:** no drag and drop, no concurrent editing protection,
+and panels have no ids of their own; their position identifies them.
