@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
 import type { Column, Row } from '../api/client'
-import { readChartSettings, writeChartSettings } from './urlSettings'
+import {
+  readChartSettings,
+  readStoredChartSettings,
+  writeChartSettings,
+} from './urlSettings'
 
 const columns: Column[] = [
   { name: 'recorded', type: 'datetime', nullable: false },
@@ -123,4 +127,28 @@ describe('writeChartSettings', () => {
 
 it('never groups by the x column', () => {
   expect(read('chart=bar&x=station&group=station')?.group).toBeNull()
+})
+
+describe('readStoredChartSettings', () => {
+  const stored = (value: unknown) =>
+    readStoredChartSettings(value, columns, rows)
+
+  it('reads settings saved in a dashboard', () => {
+    expect(
+      stored({ type: 'bar', x: 'recorded', y: ['humidity'], group: 'station' }),
+    ).toEqual({ type: 'bar', x: 'recorded', y: ['humidity'], group: 'station' })
+  })
+
+  it('treats saved settings as adjusted, so a missing group stays off', () => {
+    expect(
+      stored({ type: 'line', x: 'recorded', y: ['temperature'] })?.group,
+    ).toBeNull()
+  })
+
+  it.each([null, 'line', 42, { y: 'temperature' }, { y: [1, 2] }])(
+    'falls back to defaults for malformed settings: %j',
+    (value) => {
+      expect(stored(value)).toMatchObject({ x: 'recorded', y: ['temperature'] })
+    },
+  )
 })

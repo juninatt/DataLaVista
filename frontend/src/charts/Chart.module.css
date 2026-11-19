@@ -1,4 +1,11 @@
 .chart {
   width: 100%;
+}
+
+.large {
   height: 26rem;
+}
+
+.compact {
+  height: 18rem;
 }

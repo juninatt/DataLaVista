@@ -14,10 +14,11 @@ type Props = {
   label: string
   /** Called when the user zooms, with the visible range in percent. */
   onZoom?: (range: ZoomRange) => void
+  size?: 'large' | 'compact'
 }
 
 /** Renders an ECharts option and keeps it sized to its container. */
-export function Chart({ option, label, onZoom }: Props) {
+export function Chart({ option, label, onZoom, size = 'large' }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const chartRef = useRef<EChartsType | null>(null)
   // A ref, so the listener registered once always calls the latest callback.
@@ -57,7 +58,7 @@ export function Chart({ option, label, onZoom }: Props) {
   return (
     <div
       ref={containerRef}
-      className={styles.chart}
+      className={`${styles.chart} ${styles[size]}`}
       role="img"
       aria-label={label}
     />

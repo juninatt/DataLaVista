@@ -8,6 +8,12 @@ export type Column = components['schemas']['Column']
 export type ColumnType = components['schemas']['ColumnType']
 export type Value = components['schemas']['Value']
 export type Row = DatasetResponse['rows'][number]
+export type DashboardSummary = components['schemas']['DashboardSummary']
+export type Dashboard = components['schemas']['Dashboard']
+export type DashboardInput = components['schemas']['DashboardInput']
+// Panels as returned (all fields present) and as sent (defaults optional).
+export type Panel = components['schemas']['Panel-Output']
+export type PanelInput = components['schemas']['Panel-Input']
 
 /** An unsuccessful API response, with the backend's explanation. */
 export class ApiError extends Error {
@@ -40,6 +46,55 @@ export async function fetchDataset(sourceId: string): Promise<DatasetResponse> {
   })
   if (data === undefined) throw toApiError(response, error)
   return data
+}
+
+export async function fetchDashboards(): Promise<DashboardSummary[]> {
+  const { data, error, response } = await api.GET('/dashboards')
+  if (data === undefined) throw toApiError(response, error)
+  return data
+}
+
+export async function fetchDashboard(id: number): Promise<Dashboard> {
+  const { data, error, response } = await api.GET(
+    '/dashboards/{dashboard_id}',
+    {
+      params: { path: { dashboard_id: id } },
+    },
+  )
+  if (data === undefined) throw toApiError(response, error)
+  return data
+}
+
+export async function createDashboard(
+  input: DashboardInput,
+): Promise<Dashboard> {
+  const { data, error, response } = await api.POST('/dashboards', {
+    body: input,
+  })
+  if (data === undefined) throw toApiError(response, error)
+  return data
+}
+
+export async function replaceDashboard(
+  id: number,
+  input: DashboardInput,
+): Promise<Dashboard> {
+  const { data, error, response } = await api.PUT(
+    '/dashboards/{dashboard_id}',
+    {
+      params: { path: { dashboard_id: id } },
+      body: input,
+    },
+  )
+  if (data === undefined) throw toApiError(response, error)
+  return data
+}
+
+export async function deleteDashboard(id: number): Promise<void> {
+  const { error, response } = await api.DELETE('/dashboards/{dashboard_id}', {
+    params: { path: { dashboard_id: id } },
+  })
+  if (!response.ok) throw toApiError(response, error)
 }
 
 function toApiError(response: Response, error: unknown): ApiError {

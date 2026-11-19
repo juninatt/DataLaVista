@@ -1,0 +1,33 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.page h1 {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+}
+
+.back {
+  align-self: flex-start;
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+/* Half-width panels stack on narrow screens. */
+@media (width < 48rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

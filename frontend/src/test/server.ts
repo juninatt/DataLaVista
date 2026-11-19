@@ -40,6 +40,7 @@ export const weatherStations: DatasetResponse = {
 /** A stand-in for the backend: tests override handlers to simulate errors. */
 export const server = setupServer(
   http.get(apiUrl('/sources'), () => HttpResponse.json(sources)),
+  http.get(apiUrl('/dashboards'), () => HttpResponse.json([])),
   http.get(apiUrl('/datasets/weather-stations'), () =>
     HttpResponse.json(weatherStations),
   ),

@@ -1,6 +1,12 @@
 import { QueryClient, queryOptions } from '@tanstack/react-query'
 
-import { ApiError, fetchDataset, fetchSources } from './client'
+import {
+  ApiError,
+  fetchDashboard,
+  fetchDashboards,
+  fetchDataset,
+  fetchSources,
+} from './client'
 
 export const sourcesQuery = queryOptions({
   queryKey: ['sources'],
@@ -11,6 +17,18 @@ export function datasetQuery(sourceId: string) {
   return queryOptions({
     queryKey: ['datasets', sourceId],
     queryFn: () => fetchDataset(sourceId),
+  })
+}
+
+export const dashboardsQuery = queryOptions({
+  queryKey: ['dashboards'],
+  queryFn: fetchDashboards,
+})
+
+export function dashboardQuery(id: number) {
+  return queryOptions({
+    queryKey: ['dashboards', id],
+    queryFn: () => fetchDashboard(id),
   })
 }
 

@@ -115,3 +115,14 @@ describe('DataTable', () => {
     expect(screen.getByText('Rows 0–0 of 0')).toBeInTheDocument()
   })
 })
+
+it('starts with a smaller page when asked', () => {
+  render(
+    <DataTable columns={columns} rows={manyRows(30)} initialPageSize={10} />,
+  )
+
+  expect(screen.getByText('Rows 1–10 of 30')).toBeInTheDocument()
+  expect(screen.getByRole('combobox', { name: 'Rows per page' })).toHaveValue(
+    '10',
+  )
+})

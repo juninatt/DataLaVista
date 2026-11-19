@@ -1,6 +1,7 @@
 /**
  * Chart settings live in the URL (?chart=line&x=day&y=temp&group=station),
- * so a chart can be bookmarked, shared and survives a reload.
+ * so a chart can be bookmarked, shared and survives a reload. Dashboards
+ * store the same settings as JSON.
  */
 import type { Column, Row } from '../api/client'
 import {
@@ -14,13 +15,63 @@ import {
 
 const KEYS = { type: 'chart', x: 'x', y: 'y', group: 'group' } as const
 
-/**
- * Reads chart settings from the URL. Anything missing or invalid – such as
- * a column that no longer exists – falls back to the defaults instead of
- * failing, since URLs outlive the data they were made for.
- */
+/** Settings as found in a URL or a saved dashboard: maybe partial or stale. */
+type RawSettings = {
+  type: string | null
+  x: string | null
+  y: string[]
+  group: string | null
+}
+
+/** Reads chart settings from the URL; see `resolveSettings` for the rules. */
 export function readChartSettings(
   params: URLSearchParams,
+  columns: Column[],
+  rows: Row[],
+): ChartSettings | null {
+  const raw: RawSettings = {
+    type: params.get(KEYS.type),
+    x: params.get(KEYS.x),
+    y: params.getAll(KEYS.y),
+    group: params.get(KEYS.group),
+  }
+  // Once the chart has been adjusted, a missing group means "no grouping";
+  // before that, the default grouping applies.
+  return resolveSettings(raw, params.has(KEYS.type), columns, rows)
+}
+
+/** Reads chart settings saved in a dashboard panel (untrusted JSON). */
+export function readStoredChartSettings(
+  stored: unknown,
+  columns: Column[],
+  rows: Row[],
+): ChartSettings | null {
+  const fields: Record<string, unknown> =
+    typeof stored === 'object' && stored !== null ? { ...stored } : {}
+  const text = (key: string) => {
+    const value = fields[key]
+    return typeof value === 'string' ? value : null
+  }
+  const y = fields.y
+  const raw: RawSettings = {
+    type: text('type'),
+    x: text('x'),
+    y: Array.isArray(y)
+      ? y.filter((item): item is string => typeof item === 'string')
+      : [],
+    group: text('group'),
+  }
+  return resolveSettings(raw, true, columns, rows)
+}
+
+/**
+ * Anything missing or invalid – such as a column that no longer exists –
+ * falls back to the defaults instead of failing, since URLs and dashboards
+ * outlive the data they were made for.
+ */
+function resolveSettings(
+  raw: RawSettings,
+  adjusted: boolean,
   columns: Column[],
   rows: Row[],
 ): ChartSettings | null {
@@ -33,15 +84,9 @@ export function readChartSettings(
     groupCandidates(columns).map((column) => column.name),
   )
 
-  const type = params.get(KEYS.type)
-  const x = params.get(KEYS.x)
-  const y = [...new Set(params.getAll(KEYS.y))].filter((name) =>
-    numeric.has(name),
-  )
-  // Once the chart has been adjusted, a missing group means "no grouping";
-  // before that, the default grouping applies.
-  const adjusted = params.has(KEYS.type)
-  const group = adjusted ? params.get(KEYS.group) : defaults.group
+  const { type, x } = raw
+  const y = [...new Set(raw.y)].filter((name) => numeric.has(name))
+  const group = adjusted ? raw.group : defaults.group
 
   const settings: ChartSettings = {
     type: isChartType(type) ? type : defaults.type,

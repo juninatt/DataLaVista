@@ -17,6 +17,35 @@
   height: 3.5rem;
 }
 
+.start {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.navLink {
+  padding: var(--space-1) 0;
+  border-bottom: 2px solid transparent;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.navLink:hover {
+  color: var(--color-text);
+}
+
+.navLink[aria-current='page'] {
+  border-bottom-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
 .brand {
   color: var(--color-accent);
   font-size: var(--font-size-lg);

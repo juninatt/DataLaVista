@@ -25,16 +25,17 @@ const features = tableFeatures({
 })
 const helper = createColumnHelper<typeof features, Row>()
 
-const PAGE_SIZES = [25, 50, 100]
-const DEFAULT_PAGE_SIZE = 25
+const PAGE_SIZES = [10, 25, 50, 100]
 const NUMERIC_TYPES: ColumnType[] = ['integer', 'number']
 
 type Props = {
   columns: Column[]
   rows: Row[]
+  /** Rows per page to start with; dashboard panels use fewer. */
+  initialPageSize?: 10 | 25 | 50 | 100
 }
 
-export function DataTable({ columns, rows }: Props) {
+export function DataTable({ columns, rows, initialPageSize = 25 }: Props) {
   const tableColumns = useMemo(
     () =>
       helper.columns(
@@ -61,7 +62,7 @@ export function DataTable({ columns, rows }: Props) {
     data: rows,
     // Every column starts ascending on first click, numbers included.
     sortDescFirst: false,
-    initialState: { pagination: { pageIndex: 0, pageSize: DEFAULT_PAGE_SIZE } },
+    initialState: { pagination: { pageIndex: 0, pageSize: initialPageSize } },
   })
 
   const { pageIndex, pageSize } = table.atoms.pagination.get()
