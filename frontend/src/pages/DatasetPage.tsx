@@ -4,7 +4,9 @@ import { Link, useParams, useSearchParams } from 'react-router'
 
 import { ApiError } from '../api/client'
 import { datasetQuery } from '../api/queries'
+import { readChartSettings } from '../charts/urlSettings'
 import { DataTable } from '../components/DataTable'
+import { AddToDashboard } from '../dashboards/AddToDashboard'
 import { StatusMessage } from '../components/StatusMessage'
 import styles from './DatasetPage.module.css'
 
@@ -47,17 +49,30 @@ export function DatasetPage() {
                 {dataset.total_rows} rows · {dataset.columns.length} columns
               </p>
             </div>
-            <div className={styles.views} role="group" aria-label="View">
-              {(['table', 'chart'] as const).map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  aria-pressed={view === option}
-                  onClick={() => showView(option)}
-                >
-                  {option === 'table' ? 'Table' : 'Chart'}
-                </button>
-              ))}
+            <div className={styles.controls}>
+              {dataset.columns.length > 0 && (
+                <AddToDashboard
+                  sourceId={sourceId}
+                  view={view}
+                  chart={
+                    view === 'chart'
+                      ? readChartSettings(params, dataset.columns, dataset.rows)
+                      : null
+                  }
+                />
+              )}
+              <div className={styles.views} role="group" aria-label="View">
+                {(['table', 'chart'] as const).map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    aria-pressed={view === option}
+                    onClick={() => showView(option)}
+                  >
+                    {option === 'table' ? 'Table' : 'Chart'}
+                  </button>
+                ))}
+              </div>
             </div>
           </header>
           {dataset.columns.length === 0 ? (
