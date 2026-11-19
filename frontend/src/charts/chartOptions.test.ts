@@ -276,3 +276,13 @@ it('colors the tooltip from the theme', () => {
     textStyle: { color: theme.text },
   })
 })
+
+it('colors the grid lines of both axes from the theme', () => {
+  const option = model({ type: 'scatter', x: 'humidity' }).option
+  const gridColor = (axis: unknown) =>
+    (axis as { splitLine: { lineStyle: { color: string } } }).splitLine
+      .lineStyle.color
+
+  expect(gridColor(option.xAxis)).toBe(theme.grid)
+  expect(gridColor(option.yAxis)).toBe(theme.grid)
+})

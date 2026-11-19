@@ -141,6 +141,8 @@ export function buildChartModel(
       nameTextStyle: { color: theme.mutedText },
       axisLabel,
       axisLine,
+      // Shown by default on value axes (scatter plots); themed like y's.
+      splitLine: { lineStyle: { color: theme.grid } },
       // Scatter plots and value axes need not start at zero.
       scale: kind === 'value',
       ...(kind === 'category' && {
