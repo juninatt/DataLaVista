@@ -27,10 +27,16 @@ def _as_utc(moment: datetime) -> datetime:
 Timestamp = Annotated[datetime, AfterValidator(_as_utc)]
 
 
+# Fields with defaults are optional when sent, but always present in
+# responses; this makes the API schema (and the generated frontend types)
+# say so.
+STRICT = ConfigDict(extra="forbid", json_schema_serialization_defaults_required=True)
+
+
 class Panel(BaseModel):
     """One table or chart of a source."""
 
-    model_config = ConfigDict(extra="forbid")
+    model_config = STRICT
 
     source_id: str = Field(min_length=1, max_length=200)
     view: Literal["table", "chart"]
@@ -50,7 +56,7 @@ class Panel(BaseModel):
 class DashboardInput(BaseModel):
     """A dashboard as sent when creating or replacing it."""
 
-    model_config = ConfigDict(extra="forbid")
+    model_config = STRICT
 
     name: Name
     panels: list[Panel] = Field(default_factory=list, max_length=MAX_PANELS)

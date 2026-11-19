@@ -129,7 +129,7 @@ export interface components {
             /** Name */
             name: string;
             /** Panels */
-            panels?: components["schemas"]["Panel"][];
+            panels: components["schemas"]["Panel-Output"][];
             /** Id */
             id: number;
             /**
@@ -151,7 +151,7 @@ export interface components {
             /** Name */
             name: string;
             /** Panels */
-            panels?: components["schemas"]["Panel"][];
+            panels?: components["schemas"]["Panel-Input"][];
         };
         /** DashboardSummary */
         DashboardSummary: {
@@ -199,7 +199,7 @@ export interface components {
          * Panel
          * @description One table or chart of a source.
          */
-        Panel: {
+        "Panel-Input": {
             /** Source Id */
             source_id: string;
             /**
@@ -217,6 +217,31 @@ export interface components {
             width: "half" | "full";
             /** Chart */
             chart?: {
+                [key: string]: unknown;
+            } | null;
+        };
+        /**
+         * Panel
+         * @description One table or chart of a source.
+         */
+        "Panel-Output": {
+            /** Source Id */
+            source_id: string;
+            /**
+             * View
+             * @enum {string}
+             */
+            view: "table" | "chart";
+            /** Title */
+            title: string | null;
+            /**
+             * Width
+             * @default full
+             * @enum {string}
+             */
+            width: "half" | "full";
+            /** Chart */
+            chart: {
                 [key: string]: unknown;
             } | null;
         };
