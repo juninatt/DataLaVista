@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from conspectus.main import create_app
+from datalavista.main import create_app
 
 
 def test_health_returns_ok() -> None:

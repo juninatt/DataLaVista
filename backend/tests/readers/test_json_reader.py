@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from conspectus.models import Column, ColumnType
-from conspectus.readers import JsonReader, Reader, ReaderError
+from datalavista.models import Column, ColumnType
+from datalavista.readers import JsonReader, Reader, ReaderError
 
 FIXTURES = Path(__file__).parent.parent / "fixtures"
 

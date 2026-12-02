@@ -4,9 +4,9 @@ import os
 from collections.abc import Callable
 from pathlib import Path
 
-from conspectus.config import Source
-from conspectus.models import Dataset
-from conspectus.readers import Reader, create_reader
+from datalavista.config import Source
+from datalavista.models import Dataset
+from datalavista.readers import Reader, create_reader
 
 # Modification time and size per watched file; None if a file is missing.
 type FilesKey = tuple[tuple[int, int] | None, ...]

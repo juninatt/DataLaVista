@@ -2,9 +2,9 @@
 
 from alembic import context
 
-from conspectus.config import Settings
-from conspectus.db.database import create_engine_for
-from conspectus.db.models import Base
+from datalavista.config import Settings
+from datalavista.db.database import create_engine_for
+from datalavista.db.models import Base
 
 config = context.config
 # Set by upgrade_database; from the command line, use the app's settings.

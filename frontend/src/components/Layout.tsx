@@ -25,7 +25,7 @@ export function Layout() {
         <div className={styles.inner}>
           <div className={styles.start}>
             <Link to="/" className={styles.brand}>
-              Conspectus
+              DataLaVista
             </Link>
             <nav aria-label="Main" className={styles.nav}>
               {sections.map(({ to, label, active }) => (

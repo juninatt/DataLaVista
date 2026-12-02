@@ -22,7 +22,7 @@ from pydantic import (
 )
 from pydantic_core import ErrorDetails
 
-from conspectus.models import ColumnType
+from datalavista.models import ColumnType
 
 
 class ConfigError(Exception):

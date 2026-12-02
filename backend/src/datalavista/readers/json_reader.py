@@ -4,10 +4,10 @@ import json
 from pathlib import Path
 from typing import cast
 
-from conspectus.models import ColumnType, Dataset
-from conspectus.readers.base import ReaderError
-from conspectus.readers.builder import build_dataset
-from conspectus.readers.inference import Scalar
+from datalavista.models import ColumnType, Dataset
+from datalavista.readers.base import ReaderError
+from datalavista.readers.builder import build_dataset
+from datalavista.readers.inference import Scalar
 
 type Record = dict[str, Scalar]
 

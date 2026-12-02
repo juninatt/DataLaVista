@@ -3,7 +3,7 @@ from datetime import date
 import pytest
 from pydantic import ValidationError
 
-from conspectus.models import Column, ColumnType, Dataset, Value
+from datalavista.models import Column, ColumnType, Dataset, Value
 
 
 def test_accepts_rows_matching_columns() -> None:

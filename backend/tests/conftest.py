@@ -6,6 +6,6 @@ import pytest
 @pytest.fixture(autouse=True)
 def isolated_database(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> str:
     """Give every test its own empty database, never the real one."""
-    url = f"sqlite:///{(tmp_path / 'conspectus.db').as_posix()}"
-    monkeypatch.setenv("CONSPECTUS_DATABASE_URL", url)
+    url = f"sqlite:///{(tmp_path / 'datalavista.db').as_posix()}"
+    monkeypatch.setenv("DATALAVISTA_DATABASE_URL", url)
     return url

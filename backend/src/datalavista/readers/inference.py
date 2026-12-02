@@ -19,7 +19,7 @@ import re
 from collections.abc import Sequence
 from datetime import date, datetime
 
-from conspectus.models import ColumnType, Value
+from datalavista.models import ColumnType, Value
 
 type Scalar = str | int | float | bool | None
 

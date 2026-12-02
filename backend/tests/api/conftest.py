@@ -5,8 +5,8 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from conspectus.config import Settings
-from conspectus.main import create_app
+from datalavista.config import Settings
+from datalavista.main import create_app
 
 FIXTURES = Path(__file__).parent.parent / "fixtures"
 

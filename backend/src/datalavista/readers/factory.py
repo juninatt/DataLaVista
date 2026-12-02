@@ -2,10 +2,10 @@
 
 from typing import assert_never
 
-from conspectus.config import JsonSource, Source, SqliteSource
-from conspectus.readers.base import Reader
-from conspectus.readers.json_reader import JsonReader
-from conspectus.readers.sqlite_reader import SqliteReader
+from datalavista.config import JsonSource, Source, SqliteSource
+from datalavista.readers.base import Reader
+from datalavista.readers.json_reader import JsonReader
+from datalavista.readers.sqlite_reader import SqliteReader
 
 
 def create_reader(source: Source) -> Reader:

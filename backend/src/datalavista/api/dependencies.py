@@ -5,8 +5,8 @@ from typing import Annotated, cast
 from fastapi import Depends, Request
 from sqlalchemy.orm import Session, sessionmaker
 
-from conspectus.catalog import Catalog
-from conspectus.dashboards import DashboardStore
+from datalavista.catalog import Catalog
+from datalavista.dashboards import DashboardStore
 
 
 def get_catalog(request: Request) -> Catalog:

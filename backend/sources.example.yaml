@@ -1,7 +1,7 @@
-# Source configuration for Conspectus.
+# Source configuration for DataLaVista.
 #
 # Copy this file to `sources.yaml` (which is not committed) and list your own
-# data sources. Point CONSPECTUS_SOURCES at another file to use it instead.
+# data sources. Point DATALAVISTA_SOURCES at another file to use it instead.
 #
 # Fields per source:
 #   name         Display name. The source id is derived from it:

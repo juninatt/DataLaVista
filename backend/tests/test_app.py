@@ -4,12 +4,12 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from conspectus.config import ConfigError, Settings
-from conspectus.main import create_app
+from datalavista.config import ConfigError, Settings
+from datalavista.main import create_app
 
 
 def test_app_version_matches_package_version() -> None:
-    assert create_app().version == version("conspectus")
+    assert create_app().version == version("datalavista")
 
 
 def test_startup_fails_without_configuration(tmp_path: Path) -> None:

@@ -3,13 +3,13 @@
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, sessionmaker
 
-from conspectus.dashboards.models import (
+from datalavista.dashboards.models import (
     Dashboard,
     DashboardInput,
     DashboardSummary,
     Panel,
 )
-from conspectus.db import DashboardRow, PanelRow
+from datalavista.db import DashboardRow, PanelRow
 
 
 class DashboardNotFound(LookupError):

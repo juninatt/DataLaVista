@@ -3,7 +3,7 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
 
-from conspectus.api.dependencies import CatalogDep
+from datalavista.api.dependencies import CatalogDep
 
 router = APIRouter(tags=["sources"])
 

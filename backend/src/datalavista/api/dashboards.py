@@ -4,9 +4,9 @@ from typing import Any
 
 from fastapi import APIRouter, HTTPException, Response, status
 
-from conspectus.api.dependencies import CatalogDep, DashboardStoreDep
-from conspectus.catalog import Catalog, UnknownSourceError
-from conspectus.dashboards import (
+from datalavista.api.dependencies import CatalogDep, DashboardStoreDep
+from datalavista.catalog import Catalog, UnknownSourceError
+from datalavista.dashboards import (
     Dashboard,
     DashboardInput,
     DashboardNotFound,

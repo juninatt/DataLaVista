@@ -1,8 +1,8 @@
 from pathlib import Path
 
-from conspectus.config import load_sources
-from conspectus.models import ColumnType
-from conspectus.readers import JsonReader, create_reader
+from datalavista.config import load_sources
+from datalavista.models import ColumnType
+from datalavista.readers import JsonReader, create_reader
 
 BACKEND = Path(__file__).parent.parent.parent
 

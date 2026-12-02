@@ -6,10 +6,10 @@ from importlib.metadata import version
 
 from fastapi import FastAPI
 
-from conspectus.api import dashboards, datasets, health, sources
-from conspectus.catalog import Catalog
-from conspectus.config import ConfigError, Settings, load_sources
-from conspectus.db import create_session_factory, upgrade_database
+from datalavista.api import dashboards, datasets, health, sources
+from datalavista.catalog import Catalog
+from datalavista.config import ConfigError, Settings, load_sources
+from datalavista.db import create_session_factory, upgrade_database
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -26,7 +26,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if not config_path.is_file():
             raise ConfigError(
                 f"Source configuration not found: {config_path}. Copy "
-                "sources.example.yaml to sources.yaml or set CONSPECTUS_SOURCES."
+                "sources.example.yaml to sources.yaml or set DATALAVISTA_SOURCES."
             )
         app.state.catalog = Catalog(load_sources(config_path))
         # Brings the database up to date – created on first start, migrated
@@ -36,9 +36,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         yield
 
     app = FastAPI(
-        title="Conspectus",
+        title="DataLaVista",
         summary="Tabular data from configurable sources, served over HTTP.",
-        version=version("conspectus"),
+        version=version("datalavista"),
         lifespan=lifespan,
     )
     app.include_router(health.router)

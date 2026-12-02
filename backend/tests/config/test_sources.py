@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from conspectus.config import ConfigError, SqliteSource, load_sources, source_id
-from conspectus.models import ColumnType
+from datalavista.config import ConfigError, SqliteSource, load_sources, source_id
+from datalavista.models import ColumnType
 
 
 def write_config(tmp_path: Path, content: str) -> Path:

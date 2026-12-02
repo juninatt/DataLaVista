@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from conspectus.main import create_app
+from datalavista.main import create_app
 
 
 def main() -> None:

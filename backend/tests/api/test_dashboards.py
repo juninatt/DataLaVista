@@ -3,8 +3,8 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 
-from conspectus.config import Settings
-from conspectus.main import create_app
+from datalavista.config import Settings
+from datalavista.main import create_app
 
 chart_panel: dict[str, Any] = {
     "source_id": "weather-stations",

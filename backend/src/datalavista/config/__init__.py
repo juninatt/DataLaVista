@@ -1,7 +1,7 @@
 """Application settings and the source configuration."""
 
-from conspectus.config.settings import Settings
-from conspectus.config.sources import (
+from datalavista.config.settings import Settings
+from datalavista.config.sources import (
     ConfigError,
     JsonSource,
     Source,

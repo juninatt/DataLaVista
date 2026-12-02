@@ -2,9 +2,9 @@
 
 from pathlib import Path
 
-from conspectus.models import Column, ColumnType, Dataset
-from conspectus.readers.base import ReaderError
-from conspectus.readers.inference import (
+from datalavista.models import Column, ColumnType, Dataset
+from datalavista.readers.base import ReaderError
+from datalavista.readers.inference import (
     Scalar,
     TypeMismatch,
     check_type,

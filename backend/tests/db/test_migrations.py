@@ -2,14 +2,14 @@ from alembic.autogenerate import compare_metadata
 from alembic.migration import MigrationContext
 from sqlalchemy import inspect, select
 
-from conspectus.db import (
+from datalavista.db import (
     Base,
     DashboardRow,
     PanelRow,
     create_session_factory,
     upgrade_database,
 )
-from conspectus.db.database import create_engine_for
+from datalavista.db.database import create_engine_for
 
 
 def test_creates_the_tables(isolated_database: str) -> None:

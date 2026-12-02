@@ -10,7 +10,7 @@ export type Theme = 'light' | 'dark'
 export type ThemePreference = Theme | 'system'
 
 export const THEME_PREFERENCES: ThemePreference[] = ['light', 'dark', 'system']
-export const STORAGE_KEY = 'conspectus-theme'
+export const STORAGE_KEY = 'datalavista-theme'
 export const DARK_QUERY = '(prefers-color-scheme: dark)'
 
 export function readPreference(): ThemePreference {

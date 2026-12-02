@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pytest
 
-from conspectus.catalog import Catalog, UnknownSourceError
-from conspectus.config import JsonSource, Source, SqliteSource
-from conspectus.models import Dataset
-from conspectus.readers import JsonReader, Reader, ReaderError
+from datalavista.catalog import Catalog, UnknownSourceError
+from datalavista.config import JsonSource, Source, SqliteSource
+from datalavista.models import Dataset
+from datalavista.readers import JsonReader, Reader, ReaderError
 
 
 def make_source(path: Path, name: str = "Readings") -> JsonSource:

@@ -4,10 +4,10 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 
-from conspectus.models import ColumnType, Dataset
-from conspectus.readers.base import ReaderError
-from conspectus.readers.builder import build_dataset
-from conspectus.readers.inference import Scalar
+from datalavista.models import ColumnType, Dataset
+from datalavista.readers.base import ReaderError
+from datalavista.readers.builder import build_dataset
+from datalavista.readers.inference import Scalar
 
 # Declared column types specific enough to trust. SQLite stores booleans as
 # 0/1 and dates as text, so without these hints they would be inferred as

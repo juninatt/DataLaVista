@@ -5,10 +5,10 @@ from typing import Annotated
 from fastapi import APIRouter, HTTPException, Query, status
 from pydantic import BaseModel
 
-from conspectus.api.dependencies import CatalogDep
-from conspectus.catalog import UnknownSourceError
-from conspectus.models import Column, Value
-from conspectus.readers import ReaderError
+from datalavista.api.dependencies import CatalogDep
+from datalavista.catalog import UnknownSourceError
+from datalavista.models import Column, Value
+from datalavista.readers import ReaderError
 
 router = APIRouter(tags=["datasets"])
 

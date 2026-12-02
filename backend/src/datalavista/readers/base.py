@@ -3,7 +3,7 @@
 from pathlib import Path
 from typing import Protocol
 
-from conspectus.models import Dataset
+from datalavista.models import Dataset
 
 
 class ReaderError(Exception):

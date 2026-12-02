@@ -2,8 +2,8 @@ from datetime import UTC, date, datetime
 
 import pytest
 
-from conspectus.models import ColumnType, Value
-from conspectus.readers.inference import (
+from datalavista.models import ColumnType, Value
+from datalavista.readers.inference import (
     Scalar,
     TypeMismatch,
     check_type,

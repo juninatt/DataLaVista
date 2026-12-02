@@ -3,13 +3,13 @@ from datetime import UTC
 import pytest
 from pydantic import ValidationError
 
-from conspectus.dashboards import (
+from datalavista.dashboards import (
     DashboardInput,
     DashboardNotFound,
     DashboardStore,
     Panel,
 )
-from conspectus.db import create_session_factory, upgrade_database
+from datalavista.db import create_session_factory, upgrade_database
 
 
 @pytest.fixture
