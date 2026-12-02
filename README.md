@@ -1,11 +1,11 @@
-# Conspectus
+# DataLaVista
 
-[![Backend](https://github.com/juninatt/conspectus/actions/workflows/backend.yml/badge.svg)](https://github.com/juninatt/conspectus/actions/workflows/backend.yml)
-[![Frontend](https://github.com/juninatt/conspectus/actions/workflows/frontend.yml/badge.svg)](https://github.com/juninatt/conspectus/actions/workflows/frontend.yml)
+[![Backend](https://github.com/juninatt/DataLaVista/actions/workflows/backend.yml/badge.svg)](https://github.com/juninatt/DataLaVista/actions/workflows/backend.yml)
+[![Frontend](https://github.com/juninatt/DataLaVista/actions/workflows/frontend.yml/badge.svg)](https://github.com/juninatt/DataLaVista/actions/workflows/frontend.yml)
 
-*Latin: "overview".*
+*From the Spanish "a la vista": in sight.*
 
-Conspectus reads data that other applications produce – files and databases
+DataLaVista reads data that other applications produce – files and databases
 in common formats – and presents it as interactive charts and tables. It is
 source-agnostic: any project, in any language, can be connected by writing its
 data in a supported format and listing it as a source.
@@ -26,7 +26,7 @@ producing applications → JSON / SQLite / CSV files
 frontend (React + TypeScript): dataset list, tables, charts, dashboards
 ```
 
-- Conspectus only **reads** data. Producers don't need to know it exists –
+- DataLaVista only **reads** data. Producers don't need to know it exists –
   they just write a file.
 - Readers are interchangeable: adding a format means adding a reader, nothing
   else changes.
@@ -115,7 +115,7 @@ version automatically).
 cd backend
 uv sync                                  # create environment, install deps
 cp sources.example.yaml sources.yaml     # then list your own sources
-uv run fastapi dev src/conspectus/main.py
+uv run fastapi dev src/datalavista/main.py
 ```
 
 The API is then available at <http://localhost:8000>, with interactive
@@ -244,10 +244,10 @@ the app is open. The choice is remembered in the browser.
 
 ## Data storage
 
-Conspectus stores its own data – currently dashboards – in a SQLite database
-at `backend/data/conspectus.db`, created on first start. The file is local
-and not committed. Set `CONSPECTUS_DATABASE_URL` to use another location or
-database, e.g. `sqlite:////var/lib/conspectus/data.db`.
+DataLaVista stores its own data – currently dashboards – in a SQLite database
+at `backend/data/datalavista.db`, created on first start. The file is local
+and not committed. Set `DATALAVISTA_DATABASE_URL` to use another location or
+database, e.g. `sqlite:////var/lib/datalavista/data.db`.
 
 The database schema is versioned with migrations, which run automatically
 when the application starts, so an existing database is upgraded in place.
@@ -256,7 +256,7 @@ when the application starts, so an existing database is upgraded in place.
 
 Sources are listed in `backend/sources.yaml`. The file is local and not
 committed; start from [sources.example.yaml](backend/sources.example.yaml).
-To use a file elsewhere, set `CONSPECTUS_SOURCES` to its path.
+To use a file elsewhere, set `DATALAVISTA_SOURCES` to its path.
 
 ```yaml
 sources:
@@ -313,7 +313,7 @@ uv add <package>         # add a runtime dependency
 uv add --dev <package>   # add a development dependency
 ```
 
-After changing the tables in `src/conspectus/db/models.py`, create a
+After changing the tables in `src/datalavista/db/models.py`, create a
 migration and review it before committing:
 
 ```bash

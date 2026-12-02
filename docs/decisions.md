@@ -369,3 +369,17 @@ so they are stored as JSON rather than columns.
 
 **Known limitations:** no drag and drop, no concurrent editing protection,
 and panels have no ids of their own; their position identifies them.
+
+## 021 – Rename to DataLaVista (2026-12-03)
+**Decision:** The project is renamed from Conspectus to DataLaVista: the
+Python package and settings prefix become `datalavista` and `DATALAVISTA_`,
+and the default database file `data/datalavista.db`. The old environment
+variable names are not kept as aliases. Earlier entries in this log and the
+changelog keep the old name, as they record what was true at the time.
+
+**Why:** "Conspectus" (Latin: overview) is accurate but hard to remember and
+says little to most readers. DataLaVista plays on the Spanish "a la vista"
+(in sight) and the well-known "hasta la vista": it is easy to remember and
+points to what the app does – bringing data from other programs into view.
+Renaming before 1.0.0 keeps the cost low, as no one else depends on the
+package or settings yet.
