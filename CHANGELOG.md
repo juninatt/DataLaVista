@@ -7,6 +7,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.9.0] – 2026-12-02
+
 ### Added
 - Dashboards: named sets of tables and charts, with half- or full-width
   panels.
@@ -122,7 +124,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 - Tooling for tests, linting, formatting and strict type checking.
 - README, decision log and MIT license.
 
-[Unreleased]: https://github.com/juninatt/Conspectus/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/juninatt/Conspectus/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/juninatt/Conspectus/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/juninatt/Conspectus/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/juninatt/Conspectus/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/juninatt/Conspectus/compare/v0.5.0...v0.6.0
