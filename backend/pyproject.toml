@@ -1,6 +1,6 @@
 [project]
 name = "datalavista"
-version = "0.9.0"
+version = "0.10.0"
 description = "Reads tabular data from configurable sources and serves it over a REST API."
 authors = [{ name = "Petter Bergström" }]
 license = "MIT"

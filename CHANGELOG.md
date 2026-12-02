@@ -7,6 +7,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.10.0] – 2026-12-03
+
 ### Changed
 - The project is renamed DataLaVista. Settings are read from `DATALAVISTA_*`
   environment variables instead of `CONSPECTUS_*`, and the default database
@@ -130,7 +132,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 - Tooling for tests, linting, formatting and strict type checking.
 - README, decision log and MIT license.
 
-[Unreleased]: https://github.com/juninatt/DataLaVista/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/juninatt/DataLaVista/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/juninatt/DataLaVista/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/juninatt/DataLaVista/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/juninatt/DataLaVista/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/juninatt/DataLaVista/compare/v0.6.0...v0.7.0
