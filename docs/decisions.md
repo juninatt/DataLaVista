@@ -398,3 +398,19 @@ without a warning. CSV has no types, so converting value by value would change
 data that only looks numeric, such as postal codes. JavaScript also cannot
 represent all whole numbers above 15 digits exactly. The standard library's
 `csv` module is enough; pandas would be a large dependency for one format.
+
+## 023 – One application on one address (2026-12-29)
+**Decision:**
+- The backend serves the built frontend, and `python -m datalavista` starts
+  everything. The two development servers remain for working on the code.
+- All API endpoints and the API documentation are under `/api`. Any other
+  address returns the frontend, which shows the matching page.
+- The application only listens on the local computer.
+- Without a built frontend, the API runs on its own and says so at startup.
+
+**Why:** Using the application should not require two terminals and two
+development servers. On a shared address, pages and endpoints would clash –
+`/dashboards` was both – so the API needs a prefix, and adding one after 1.0.0
+would break a stable API. There is no login, so accepting connections from the
+network would expose all data to it. The code stays separated: the frontend
+still only uses the HTTP API, and can be hosted elsewhere later.

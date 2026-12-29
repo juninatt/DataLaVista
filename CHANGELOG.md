@@ -7,6 +7,16 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- One command starts the whole application: `uv run python -m datalavista`
+  serves the built frontend and the API on <http://localhost:8000>.
+- `DATALAVISTA_PORT` and `DATALAVISTA_FRONTEND` settings for the port and the
+  location of the built frontend.
+
+### Changed
+- **Breaking:** all API endpoints are now under `/api`, e.g. `/api/sources`
+  instead of `/sources`. The API documentation moved to `/api/docs`.
+
 ## [0.11.0] – 2026-12-29
 
 ### Added

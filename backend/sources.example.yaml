@@ -20,7 +20,7 @@
 #                inferring it: string, integer, number, boolean, date, datetime.
 #
 # WARNING: Renaming a source changes its id. Anything that refers to the old
-# id stops working: API URLs such as /datasets/weather-stations return
+# id stops working: addresses such as /datasets/weather-stations return
 # "not found", and saved dashboards lose that source. Two names that give the
 # same id are rejected at startup.
 

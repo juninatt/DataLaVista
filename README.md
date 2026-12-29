@@ -21,7 +21,7 @@ producing applications → JSON / SQLite / CSV files
       1. sources are listed in sources.yaml
       2. one reader per file format
       3. every reader returns the same dataset model (columns, types, rows)
-      4. REST API: /sources, /datasets/{id}
+      4. REST API: /api/sources, /api/datasets/{id}
   → JSON over HTTP →
 frontend (React + TypeScript): dataset list, tables, charts, dashboards
 ```
@@ -126,50 +126,48 @@ booleans, but are accepted when a column is explicitly typed `boolean`.
 
 ## Getting started
 
-### Backend
-
 Requires [uv](https://docs.astral.sh/uv/) (it installs the right Python
-version automatically).
+version automatically) and [Node.js](https://nodejs.org/) 24 or later.
 
-```bash
-cd backend
-uv sync                                  # create environment, install deps
-cp sources.example.yaml sources.yaml     # then list your own sources
-uv run fastapi dev src/datalavista/main.py
-```
-
-The API is then available at <http://localhost:8000>, with interactive
-documentation at <http://localhost:8000/docs>.
-
-### Frontend
-
-Requires [Node.js](https://nodejs.org/) 24 or later. Start the backend first.
+Build the frontend, once and after each update:
 
 ```bash
 cd frontend
 npm ci                                   # install exact locked dependencies
-npm run dev
+npm run build
 ```
 
-Open <http://localhost:5173>. During development, requests to `/api/…` are
-forwarded to the backend on port 8000, so no CORS setup is needed.
+Then start the application:
+
+```bash
+cd ../backend
+cp sources.example.yaml sources.yaml     # first time only; list your own sources
+uv run python -m datalavista
+```
+
+Open <http://localhost:8000>. The last command is all that is needed from then
+on; stop with Ctrl+C.
+
+The application only accepts connections from the same computer, as it has no
+login. Set `DATALAVISTA_PORT` to use another port. To change the code, see
+[Development](#development).
 
 ## API
 
-Interactive documentation for all endpoints is served at `/docs`.
+All endpoints are under `/api`, with interactive documentation at `/api/docs`.
 
 | Endpoint | Returns |
 |----------|---------|
-| `GET /health` | `{"status": "ok"}` when the service is running |
-| `GET /sources` | All configured sources: `id`, `name`, `description`, `format` |
-| `GET /datasets/{id}` | Columns and rows of one source |
-| `GET /dashboards` | All dashboards: `id`, `name`, `panel_count`, `updated_at` |
-| `POST /dashboards` | Creates a dashboard from a name and a list of panels |
-| `GET /dashboards/{id}` | One dashboard with its panels, in order |
-| `PUT /dashboards/{id}` | Replaces a dashboard's name and all its panels |
-| `DELETE /dashboards/{id}` | Deletes a dashboard |
+| `GET /api/health` | `{"status": "ok"}` when the service is running |
+| `GET /api/sources` | All configured sources: `id`, `name`, `description`, `format` |
+| `GET /api/datasets/{id}` | Columns and rows of one source |
+| `GET /api/dashboards` | All dashboards: `id`, `name`, `panel_count`, `updated_at` |
+| `POST /api/dashboards` | Creates a dashboard from a name and a list of panels |
+| `GET /api/dashboards/{id}` | One dashboard with its panels, in order |
+| `PUT /api/dashboards/{id}` | Replaces a dashboard's name and all its panels |
+| `DELETE /api/dashboards/{id}` | Deletes a dashboard |
 
-`/datasets/{id}` accepts `limit` and `offset` for paging; without them all
+`/api/datasets/{id}` accepts `limit` and `offset` for paging; without them all
 rows are returned. `total_rows` always counts every row:
 
 ```json
@@ -306,7 +304,7 @@ than letters and digits replaced by hyphens: `Weather stations` →
 
 > [!WARNING]
 > **Renaming a source changes its id.** Everything that refers to the old id
-> stops working: API URLs such as `/datasets/weather-stations` return
+> stops working: addresses such as `/datasets/weather-stations` return
 > *not found*, and saved dashboards lose that source. Two names that result
 > in the same id are rejected.
 
@@ -321,6 +319,16 @@ since the producing application may not have written them yet. Changes to
 All checks must pass before a change is committed. The same checks run in CI
 (GitHub Actions) on every push to `main` and every pull request, with one
 workflow for the backend and one for the frontend.
+
+While developing, run two servers that pick up changes on their own:
+
+```bash
+cd backend  && uv run fastapi dev src/datalavista/main.py   # API, port 8000
+cd frontend && npm run dev                                  # frontend, port 5173
+```
+
+Open <http://localhost:5173>, which forwards `/api` to the backend. Port 8000
+shows the last built frontend, not your latest changes.
 
 ### Backend
 
