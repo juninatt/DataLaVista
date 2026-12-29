@@ -7,6 +7,10 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.0] – 2026-12-29
+
+The first complete release for local use.
+
 ### Added
 - Screenshots and a feature overview in the README.
 - JSON files that start with a byte order mark, as some Windows tools write
@@ -169,7 +173,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 - Tooling for tests, linting, formatting and strict type checking.
 - README, decision log and MIT license.
 
-[Unreleased]: https://github.com/juninatt/DataLaVista/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/juninatt/DataLaVista/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/juninatt/DataLaVista/compare/v0.12.0...v1.0.0
 [0.12.0]: https://github.com/juninatt/DataLaVista/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/juninatt/DataLaVista/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/juninatt/DataLaVista/compare/v0.9.0...v0.10.0
