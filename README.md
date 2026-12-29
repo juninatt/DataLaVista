@@ -10,8 +10,22 @@ in common formats – and presents it as interactive charts and tables. It is
 source-agnostic: any project, in any language, can be connected by writing its
 data in a supported format and listing it as a source.
 
-> **Status:** early development. See the [roadmap](docs/roadmap.md) and the
-> [changelog](CHANGELOG.md).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/dashboard-dark.png">
+  <img src="docs/images/dashboard-light.png" alt="A dashboard with four charts from an SQLite database and a CSV file">
+</picture>
+
+- **Connect anything:** list JSON, SQLite and CSV files in one configuration
+  file. The programs that write them need no changes.
+- **Always current:** new data shows up on the next page load, and sources are
+  never written to.
+- **Explore and keep:** sort tables, set up line, bar and scatter charts, and
+  save them side by side on dashboards.
+- **Runs locally:** one command, no account, and only reachable from your own
+  computer.
+
+> **Status:** complete for local use. See the [roadmap](docs/roadmap.md) for
+> what comes next and the [changelog](CHANGELOG.md) for what has changed.
 
 ## How it works
 
@@ -196,6 +210,11 @@ and always reflect the current file.
 Each dataset can be shown as a **table** or a **chart** – switch with the
 buttons next to its name. A chart is configured in the bar above it:
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/chart-dark.png">
+  <img src="docs/images/chart-light.png" alt="Line chart of temperature over time, one line per station">
+</picture>
+
 | Setting | Choices |
 |---------|---------|
 | Type | Line, bar or scatter |
@@ -320,11 +339,17 @@ All checks must pass before a change is committed. The same checks run in CI
 (GitHub Actions) on every push to `main` and every pull request, with one
 workflow for the backend and one for the frontend.
 
-While developing, run two servers that pick up changes on their own:
+While developing, run two servers that pick up changes on their own, each in
+its own terminal. The API, on port 8000, from `backend/`:
 
 ```bash
-cd backend  && uv run fastapi dev src/datalavista/main.py   # API, port 8000
-cd frontend && npm run dev                                  # frontend, port 5173
+uv run fastapi dev src/datalavista/main.py
+```
+
+The frontend, on port 5173, from `frontend/`:
+
+```bash
+npm run dev
 ```
 
 Open <http://localhost:5173>, which forwards `/api` to the backend. Port 8000
@@ -399,7 +424,7 @@ the committed types are out of date.
 ```
 backend/    FastAPI application and tests
 frontend/   React application and tests
-docs/       Roadmap and decision log
+docs/       Roadmap, decision log and screenshots
 ```
 
 ## License

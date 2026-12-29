@@ -7,6 +7,19 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Screenshots and a feature overview in the README.
+- JSON files that start with a byte order mark, as some Windows tools write
+  them, can be read.
+
+### Changed
+- A missing or invalid `sources.yaml` gives a short message at startup instead
+  of a long error trace.
+
+### Security
+- Updated Vite, parse5, dnspython and OpenTelemetry to versions without known
+  vulnerabilities.
+
 ## [0.12.0] – 2026-12-29
 
 ### Added
