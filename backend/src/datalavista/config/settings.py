@@ -16,3 +16,9 @@ class Settings(BaseSettings):
     # SQLite path is resolved from the directory the application is started
     # in; any SQLAlchemy URL works, e.g. PostgreSQL later.
     database_url: str = "sqlite:///data/datalavista.db"
+
+    # The built frontend. Without it, only the API is served.
+    frontend: Path = Path("../frontend/dist")
+
+    # Used by `python -m datalavista`.
+    port: int = 8000

@@ -1,5 +1,6 @@
-"""Application entry point."""
+"""Builds the application: the API and, when built, the frontend."""
 
+import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from importlib.metadata import version
@@ -10,18 +11,22 @@ from datalavista.api import dashboards, datasets, health, sources
 from datalavista.catalog import Catalog
 from datalavista.config import ConfigError, Settings, load_sources
 from datalavista.db import create_session_factory, upgrade_database
+from datalavista.frontend import Frontend, is_built
+
+logger = logging.getLogger(__name__)
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
-    """Build the FastAPI application with all routers registered.
+    """Build the FastAPI application with everything it serves.
 
     Sources are loaded when the application starts, so an invalid
     configuration stops it with an error instead of failing later.
     """
+    resolved = settings or Settings()
+    has_frontend = is_built(resolved.frontend)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-        resolved = settings or Settings()
         config_path = resolved.sources
         if not config_path.is_file():
             raise ConfigError(
@@ -33,6 +38,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         # after upgrades – before any request can use it.
         upgrade_database(resolved.database_url)
         app.state.sessions = create_session_factory(resolved.database_url)
+        if not has_frontend:
+            logger.warning(
+                "No built frontend in %s, so only the API is served. Run "
+                "'npm run build' in frontend/ and restart to include it.",
+                resolved.frontend,
+            )
         yield
 
     app = FastAPI(
@@ -52,6 +63,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     api.include_router(datasets.router)
     api.include_router(dashboards.router)
     app.include_router(api)
+    # Last, since it answers every address the API does not.
+    if has_frontend:
+        app.mount("/", Frontend(resolved.frontend))
     return app
 
 
