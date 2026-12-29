@@ -7,11 +7,15 @@
 #   name         Display name. The source id is derived from it:
 #                "Weather stations" -> "weather-stations".
 #   description  Optional.
-#   format       Data format: json or sqlite.
+#   format       Data format: json, sqlite or csv.
 #   path         Data file. Relative paths are resolved from this file's folder.
 #   table        sqlite only: a table to read. Set either table or query.
 #   query        sqlite only: an SQL query to run. The database is opened
 #                read-only, so a query can never change it.
+#   delimiter    csv only: the character between values. Default ",".
+#   decimal      csv only: the decimal sign, "." (default) or ",". Swedish and
+#                other European spreadsheets often use delimiter ";" with
+#                decimal ",".
 #   columns      Optional. Sets the type of specific columns instead of
 #                inferring it: string, integer, number, boolean, date, datetime.
 #
@@ -44,3 +48,10 @@ sources:
       FROM readings
       GROUP BY day, station
       ORDER BY day, station
+
+  - name: Daily rainfall
+    description: Rainfall per station and day, exported from a spreadsheet
+    format: csv
+    path: examples/rainfall.csv
+    delimiter: ";"
+    decimal: ","

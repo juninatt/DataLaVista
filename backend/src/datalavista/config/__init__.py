@@ -3,6 +3,7 @@
 from datalavista.config.settings import Settings
 from datalavista.config.sources import (
     ConfigError,
+    CsvSource,
     JsonSource,
     Source,
     SqliteSource,
@@ -12,6 +13,7 @@ from datalavista.config.sources import (
 
 __all__ = [
     "ConfigError",
+    "CsvSource",
     "JsonSource",
     "Settings",
     "Source",

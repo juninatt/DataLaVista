@@ -73,8 +73,32 @@ class SqliteSource(_BaseSource):
         return self
 
 
+class CsvSource(_BaseSource):
+    format: Literal["csv"]
+    delimiter: str = ","
+    decimal: Literal[".", ","] = "."
+
+    @field_validator("delimiter")
+    @classmethod
+    def _delimiter_is_usable(cls, delimiter: str) -> str:
+        if len(delimiter) != 1 or delimiter in '"\r\n ':
+            raise ValueError(
+                "must be a single character, and not a quote, space or line break"
+            )
+        return delimiter
+
+    @model_validator(mode="after")
+    def _delimiter_is_not_decimal(self) -> Self:
+        if self.delimiter == self.decimal:
+            raise ValueError(
+                f"'delimiter' and 'decimal' are both '{self.decimal}'; "
+                "set them to different characters"
+            )
+        return self
+
+
 # `format` decides which model – and so which fields – apply to a source.
-type Source = Annotated[JsonSource | SqliteSource, Discriminator("format")]
+type Source = Annotated[JsonSource | SqliteSource | CsvSource, Discriminator("format")]
 
 
 class _SourcesFile(BaseModel):

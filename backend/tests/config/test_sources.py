@@ -2,7 +2,13 @@ from pathlib import Path
 
 import pytest
 
-from datalavista.config import ConfigError, SqliteSource, load_sources, source_id
+from datalavista.config import (
+    ConfigError,
+    CsvSource,
+    SqliteSource,
+    load_sources,
+    source_id,
+)
 from datalavista.models import ColumnType
 
 
@@ -101,8 +107,8 @@ def test_rejects_missing_file(tmp_path: Path) -> None:
             "source 1 \\('A'\\), pth: Extra inputs are not permitted",
         ),
         (
-            "sources: [{name: A, format: csv, path: a.json}]",
-            "source 1 \\('A'\\): Input tag 'csv' .* expected tags: 'json', 'sqlite'",
+            "sources: [{name: A, format: xml, path: a.json}]",
+            "source 1 \\('A'\\): Input tag 'xml' .* tags: 'json', 'sqlite', 'csv'",
         ),
         (
             "sources: [{name: A, format: json, path: a.json, columns: {x: text}}]",
@@ -184,4 +190,34 @@ def test_json_source_rejects_sqlite_fields(tmp_path: Path) -> None:
     )
 
     with pytest.raises(ConfigError, match=r"source 1 \('A'\), table: Extra inputs"):
+        load_sources(path)
+
+
+def test_csv_source_has_defaults(tmp_path: Path) -> None:
+    path = write_config(tmp_path, "sources: [{name: A, format: csv, path: a.csv}]")
+
+    [source] = load_sources(path)
+
+    assert isinstance(source, CsvSource)
+    assert (source.delimiter, source.decimal) == (",", ".")
+
+
+@pytest.mark.parametrize(
+    ("fields", "message"),
+    [
+        ("delimiter: ';;'", "delimiter: must be a single character"),
+        ("delimiter: ''", "delimiter: must be a single character"),
+        ("decimal: ';'", "decimal: Input should be '.' or ','"),
+        ("decimal: ','", "'delimiter' and 'decimal' are both ','"),
+    ],
+    ids=["too long", "empty", "unknown decimal", "same characters"],
+)
+def test_rejects_invalid_csv_settings(
+    tmp_path: Path, fields: str, message: str
+) -> None:
+    path = write_config(
+        tmp_path, f"sources: [{{name: A, format: csv, path: a.csv, {fields}}}]"
+    )
+
+    with pytest.raises(ConfigError, match=message):
         load_sources(path)
