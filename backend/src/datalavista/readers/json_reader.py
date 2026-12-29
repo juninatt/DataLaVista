@@ -38,6 +38,8 @@ class JsonReader:
             text = self._path.read_text(encoding="utf-8")
         except OSError as error:
             raise ReaderError(f"Cannot read {self._path}: {error.strerror}") from error
+        except UnicodeDecodeError as error:
+            raise ReaderError(f"{self._path}: the file is not UTF-8 encoded") from error
 
         try:
             data = json.loads(text, parse_constant=_reject_constant)

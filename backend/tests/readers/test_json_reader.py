@@ -68,6 +68,14 @@ def test_rejects_missing_file(tmp_path: Path) -> None:
         JsonReader(tmp_path / "missing.json").read()
 
 
+def test_rejects_other_encodings(tmp_path: Path) -> None:
+    path = tmp_path / "data.json"
+    path.write_bytes('[{"name": "Åsa"}]'.encode("latin-1"))
+
+    with pytest.raises(ReaderError, match="not UTF-8 encoded"):
+        JsonReader(path).read()
+
+
 @pytest.mark.parametrize(
     ("content", "message"),
     [
