@@ -18,7 +18,7 @@ Before 1.0.0 the API may still change between minor versions.
 | 0.8.0 ✅ | Theming and dark mode: dark design tokens, a theme switch, following the system setting by default | Vitest, manual check in the browser |
 | 0.9.0 ✅ | Dashboards: stored in the backend, with an API and a UI to save and show sets of charts and tables | API tests, Vitest, manual check in the browser |
 | 0.10.0 ✅ | Rename the project to DataLaVista | Tests, CI and a manual check in the browser |
-| 0.11.0 | CSV reader, with configurable delimiter and decimal sign | Tests, manual check in the browser |
+| 0.11.0 ✅ | CSV reader, with configurable delimiter and decimal sign | Tests, manual check in the browser |
 | 0.12.0 | Start with one command: the backend serves the built frontend, and the API moves to `/api` | API tests, manual check in the browser |
 | 1.0.0 | First complete release for local use | Clean install by following the README; full flow from source file to dashboard for every format |
 

@@ -7,6 +7,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.11.0] – 2026-12-29
+
 ### Added
 - CSV sources, with a configurable `delimiter` and `decimal` sign. Numbers
   with leading zeros and long ids are kept as text.
@@ -15,6 +17,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 ### Fixed
 - JSON files that are not UTF-8 encoded give a clear error instead of an
   internal server error.
+- Saving a dashboard no longer loads it again from the server.
 
 ## [0.10.0] – 2026-12-03
 
@@ -141,7 +144,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 - Tooling for tests, linting, formatting and strict type checking.
 - README, decision log and MIT license.
 
-[Unreleased]: https://github.com/juninatt/DataLaVista/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/juninatt/DataLaVista/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/juninatt/DataLaVista/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/juninatt/DataLaVista/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/juninatt/DataLaVista/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/juninatt/DataLaVista/compare/v0.7.0...v0.8.0
