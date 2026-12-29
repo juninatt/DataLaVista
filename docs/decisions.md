@@ -383,3 +383,18 @@ says little to most readers. DataLaVista plays on the Spanish "a la vista"
 points to what the app does – bringing data from other programs into view.
 Renaming before 1.0.0 keeps the cost low, as no one else depends on the
 package or settings yet.
+
+## 022 – CSV reader (2026-12-29)
+**Decision:**
+- The delimiter and decimal sign are set per source, with comma and point as
+  defaults. They are never guessed.
+- Numbers and booleans are recognised per column, and only when every value
+  fits. Numbers with leading zeros or more than 15 digits stay text.
+- Files must be UTF-8. Duplicate or missing column names and rows of the wrong
+  length are errors rather than repaired.
+
+**Why:** Guessing works until a file is unusual, and then gives wrong data
+without a warning. CSV has no types, so converting value by value would change
+data that only looks numeric, such as postal codes. JavaScript also cannot
+represent all whole numbers above 15 digits exactly. The standard library's
+`csv` module is enough; pandas would be a large dependency for one format.

@@ -38,7 +38,7 @@ frontend (React + TypeScript): dataset list, tables, charts, dashboards
 |--------|--------|
 | Tabular JSON – a list of flat objects, one per row | Supported |
 | SQLite – a table or the result of a query | Supported |
-| CSV | Planned |
+| CSV – with a header row | Supported |
 
 ### JSON
 
@@ -71,6 +71,26 @@ on the next request.
   query instead.
 - Databases in WAL mode are handled: changes are picked up even before they
   reach the main database file.
+
+### CSV
+
+```csv
+recorded,station,temperature
+2026-10-01T08:00:00,north,12.5
+2026-10-01T09:00:00,south,
+```
+
+- The first row holds the column names. Every other row must have the same
+  number of values.
+- Values are separated by commas and decimals use a point, unless the source
+  sets `delimiter` and `decimal`. Swedish and other European spreadsheets
+  often need `delimiter: ";"` and `decimal: ","`.
+- Empty values count as missing. Spaces around values and blank lines are
+  ignored.
+- A column becomes numeric or boolean only when every value fits. Numbers with
+  leading zeros or more than 15 digits stay text, so postal codes and long ids
+  are kept as written.
+- The file must be UTF-8 encoded; in Excel, choose *CSV UTF-8* when saving.
 
 ### Column types
 
@@ -272,10 +292,12 @@ sources:
 |-------|----------|---------|
 | `name` | yes | Display name. The source id is derived from it. |
 | `description` | no | Free text. |
-| `format` | yes | Data format: `json` or `sqlite`. |
+| `format` | yes | Data format: `json`, `sqlite` or `csv`. |
 | `path` | yes | Data file. Relative paths are resolved from the folder of `sources.yaml`; `~` is expanded. |
 | `table` | sqlite | Table to read. Set either `table` or `query`. |
 | `query` | sqlite | SQL query whose result is the dataset. |
+| `delimiter` | no | csv only: the character between values. Default `,`. |
+| `decimal` | no | csv only: the decimal sign, `.` (default) or `,`. |
 | `columns` | no | Column name → type, overriding inference. Every value must fit the type, or reading the source fails with an error naming the row. |
 
 The **id** is the name in lowercase, with accents removed and anything other

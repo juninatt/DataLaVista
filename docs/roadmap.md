@@ -18,11 +18,15 @@ Before 1.0.0 the API may still change between minor versions.
 | 0.8.0 ✅ | Theming and dark mode: dark design tokens, a theme switch, following the system setting by default | Vitest, manual check in the browser |
 | 0.9.0 ✅ | Dashboards: stored in the backend, with an API and a UI to save and show sets of charts and tables | API tests, Vitest, manual check in the browser |
 | 0.10.0 ✅ | Rename the project to DataLaVista | Tests, CI and a manual check in the browser |
-| 1.0.0 | First complete release for local use | Full flow from source file to dashboard |
+| 0.11.0 | CSV reader, with configurable delimiter and decimal sign | Tests, manual check in the browser |
+| 0.12.0 | Start with one command: the backend serves the built frontend, and the API moves to `/api` | API tests, manual check in the browser |
+| 1.0.0 | First complete release for local use | Clean install by following the README; full flow from source file to dashboard for every format |
 
 ## Planned, not yet scheduled
 
-- **CSV reader.** Parquet or similar only if data volumes require it.
+- **End-to-end tests with Playwright** – first after 1.0.0: the main flows
+  tested in a real browser against the running application.
+- **Parquet** or similar, only if data volumes require it.
 - **PostgreSQL reader** (after 1.0.0, if still wanted): read a table or a
   query from a PostgreSQL database through a read-only database role, so
   producers that already store their data in Postgres need no export step.

@@ -7,6 +7,15 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- CSV sources, with a configurable `delimiter` and `decimal` sign. Numbers
+  with leading zeros and long ids are kept as text.
+- Example CSV source with rainfall per station and day.
+
+### Fixed
+- JSON files that are not UTF-8 encoded give a clear error instead of an
+  internal server error.
+
 ## [0.10.0] – 2026-12-03
 
 ### Changed
