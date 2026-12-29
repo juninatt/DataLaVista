@@ -9,11 +9,22 @@ from fastapi import APIRouter, FastAPI
 
 from datalavista.api import dashboards, datasets, health, sources
 from datalavista.catalog import Catalog
-from datalavista.config import ConfigError, Settings, load_sources
+from datalavista.config import ConfigError, Settings, Source, load_sources
 from datalavista.db import create_session_factory, upgrade_database
 from datalavista.frontend import Frontend, is_built
 
 logger = logging.getLogger(__name__)
+
+
+def read_configuration(settings: Settings) -> list[Source]:
+    """Load the configured sources, with advice if there is no configuration."""
+    path = settings.sources
+    if not path.is_file():
+        raise ConfigError(
+            f"Source configuration not found: {path}. Copy "
+            "sources.example.yaml to sources.yaml or set DATALAVISTA_SOURCES."
+        )
+    return load_sources(path)
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -27,13 +38,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-        config_path = resolved.sources
-        if not config_path.is_file():
-            raise ConfigError(
-                f"Source configuration not found: {config_path}. Copy "
-                "sources.example.yaml to sources.yaml or set DATALAVISTA_SOURCES."
-            )
-        app.state.catalog = Catalog(load_sources(config_path))
+        app.state.catalog = Catalog(read_configuration(resolved))
         # Brings the database up to date – created on first start, migrated
         # after upgrades – before any request can use it.
         upgrade_database(resolved.database_url)

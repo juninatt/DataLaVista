@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
+from datalavista.__main__ import main
 from datalavista.config import ConfigError, Settings
 from datalavista.main import create_app
 
@@ -26,3 +27,12 @@ def test_startup_fails_with_invalid_configuration(tmp_path: Path) -> None:
 
     with pytest.raises(ConfigError, match="source 1 \\('A'\\)"), TestClient(app):
         pass
+
+
+def test_command_explains_a_missing_configuration(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("DATALAVISTA_SOURCES", str(tmp_path / "sources.yaml"))
+
+    with pytest.raises(SystemExit, match="could not start.\\n.*Copy sources.example"):
+        main()
