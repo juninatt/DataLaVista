@@ -35,7 +35,8 @@ class JsonReader:
 
     def _load(self) -> list[Record]:
         try:
-            text = self._path.read_text(encoding="utf-8")
+            # utf-8-sig also accepts the byte order mark some Windows tools write.
+            text = self._path.read_text(encoding="utf-8-sig")
         except OSError as error:
             raise ReaderError(f"Cannot read {self._path}: {error.strerror}") from error
         except UnicodeDecodeError as error:

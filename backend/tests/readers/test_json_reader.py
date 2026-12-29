@@ -63,6 +63,13 @@ def test_reads_empty_list_as_empty_dataset(tmp_path: Path) -> None:
     assert dataset.rows == []
 
 
+def test_ignores_byte_order_mark(tmp_path: Path) -> None:
+    path = tmp_path / "data.json"
+    path.write_text('[{"a": 1}]', encoding="utf-8-sig")
+
+    assert JsonReader(path).read().rows == [{"a": 1}]
+
+
 def test_rejects_missing_file(tmp_path: Path) -> None:
     with pytest.raises(ReaderError, match="Cannot read"):
         JsonReader(tmp_path / "missing.json").read()
