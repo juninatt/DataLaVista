@@ -7,6 +7,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.12.0] – 2026-12-29
+
 ### Added
 - One command starts the whole application: `uv run python -m datalavista`
   serves the built frontend and the API on <http://localhost:8000>.
@@ -154,7 +156,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 - Tooling for tests, linting, formatting and strict type checking.
 - README, decision log and MIT license.
 
-[Unreleased]: https://github.com/juninatt/DataLaVista/compare/v0.11.0...HEAD
+[Unreleased]: https://github.com/juninatt/DataLaVista/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/juninatt/DataLaVista/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/juninatt/DataLaVista/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/juninatt/DataLaVista/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/juninatt/DataLaVista/compare/v0.8.0...v0.9.0
