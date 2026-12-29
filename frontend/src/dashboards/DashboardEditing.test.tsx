@@ -29,14 +29,19 @@ const dashboard: Dashboard = {
   panels: [panel('First'), panel('Second'), panel('Third')],
 }
 
+let loaded: number
 let saved: DashboardInput[]
 let deleted: number
 
 beforeEach(() => {
+  loaded = 0
   saved = []
   deleted = 0
   server.use(
-    http.get(apiUrl('/dashboards/3'), () => HttpResponse.json(dashboard)),
+    http.get(apiUrl('/dashboards/3'), () => {
+      loaded += 1
+      return HttpResponse.json(dashboard)
+    }),
     http.put(apiUrl('/dashboards/3'), async ({ request }) => {
       const body = (await request.json()) as DashboardInput
       saved.push(body)
@@ -82,6 +87,8 @@ describe('editing a dashboard', () => {
         panels: [panel('Third'), { ...panel('Second'), width: 'half' }],
       },
     ])
+    // The response to the save is shown as is, without loading it again.
+    expect(loaded).toBe(1)
   })
 
   it('clears a title so the panel is named after its source', async () => {

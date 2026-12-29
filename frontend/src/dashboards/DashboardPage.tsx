@@ -73,6 +73,7 @@ function DashboardView({ dashboard }: { dashboard: Dashboard }) {
       queryClient.setQueryData(dashboardQuery(saved.id).queryKey, saved)
       await queryClient.invalidateQueries({
         queryKey: dashboardsQuery.queryKey,
+        exact: true, // only the list, not every dashboard under the same key
       })
       setDraft(null)
     },
@@ -86,6 +87,7 @@ function DashboardView({ dashboard }: { dashboard: Dashboard }) {
       })
       await queryClient.invalidateQueries({
         queryKey: dashboardsQuery.queryKey,
+        exact: true, // only the list, not every dashboard under the same key
       })
       await navigate('/dashboards')
     },

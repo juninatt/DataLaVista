@@ -101,6 +101,7 @@ function AddForm({ panel, onDone, onCancel }: FormProps) {
       queryClient.setQueryData(dashboardQuery(dashboard.id).queryKey, dashboard)
       await queryClient.invalidateQueries({
         queryKey: dashboardsQuery.queryKey,
+        exact: true, // only the list, not every dashboard under the same key
       })
       onDone(dashboard)
     },
