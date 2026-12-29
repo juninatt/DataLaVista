@@ -23,7 +23,7 @@ table_panel: dict[str, Any] = {
 
 
 def create(client: TestClient, **body: Any) -> dict[str, Any]:
-    response = client.post("/dashboards", json={"name": "Overview", **body})
+    response = client.post("/api/dashboards", json={"name": "Overview", **body})
     assert response.status_code == 201, response.text
     result: dict[str, Any] = response.json()
     return result
@@ -32,7 +32,7 @@ def create(client: TestClient, **body: Any) -> dict[str, Any]:
 def test_creates_and_reads_a_dashboard(client: TestClient) -> None:
     created = create(client, panels=[chart_panel, table_panel])
 
-    response = client.get(f"/dashboards/{created['id']}")
+    response = client.get(f"/api/dashboards/{created['id']}")
 
     assert response.status_code == 200
     body = response.json()
@@ -44,7 +44,7 @@ def test_creates_and_reads_a_dashboard(client: TestClient) -> None:
 def test_lists_dashboards(client: TestClient) -> None:
     create(client, panels=[chart_panel])
 
-    response = client.get("/dashboards")
+    response = client.get("/api/dashboards")
 
     assert response.status_code == 200
     [summary] = response.json()
@@ -56,22 +56,24 @@ def test_replaces_a_dashboard(client: TestClient) -> None:
     created = create(client, panels=[chart_panel])
 
     response = client.put(
-        f"/dashboards/{created['id']}",
+        f"/api/dashboards/{created['id']}",
         json={"name": "Renamed", "panels": [table_panel]},
     )
 
     assert response.status_code == 200
     assert response.json()["name"] == "Renamed"
-    assert client.get(f"/dashboards/{created['id']}").json()["panels"] == [table_panel]
+    assert client.get(f"/api/dashboards/{created['id']}").json()["panels"] == [
+        table_panel
+    ]
 
 
 def test_deletes_a_dashboard(client: TestClient) -> None:
     created = create(client)
 
-    response = client.delete(f"/dashboards/{created['id']}")
+    response = client.delete(f"/api/dashboards/{created['id']}")
 
     assert response.status_code == 204
-    assert client.get(f"/dashboards/{created['id']}").status_code == 404
+    assert client.get(f"/api/dashboards/{created['id']}").status_code == 404
 
 
 @pytest.mark.parametrize(
@@ -81,7 +83,7 @@ def test_deletes_a_dashboard(client: TestClient) -> None:
 def test_unknown_dashboard_is_not_found(
     client: TestClient, method: str, body: dict[str, Any] | None
 ) -> None:
-    response = client.request(method, "/dashboards/999", json=body)
+    response = client.request(method, "/api/dashboards/999", json=body)
 
     assert response.status_code == 404
     assert response.json()["detail"] == "No dashboard with id 999"
@@ -89,7 +91,11 @@ def test_unknown_dashboard_is_not_found(
 
 @pytest.mark.parametrize("method", ["post", "put"])
 def test_rejects_panels_for_unknown_sources(client: TestClient, method: str) -> None:
-    url = "/dashboards" if method == "post" else f"/dashboards/{create(client)['id']}"
+    url = (
+        "/api/dashboards"
+        if method == "post"
+        else f"/api/dashboards/{create(client)['id']}"
+    )
     panels = [table_panel, {"source_id": "renamed", "view": "table"}]
 
     response = client.request(method, url, json={"name": "X", "panels": panels})
@@ -99,7 +105,7 @@ def test_rejects_panels_for_unknown_sources(client: TestClient, method: str) -> 
 
 
 def test_rejects_invalid_input(client: TestClient) -> None:
-    response = client.post("/dashboards", json={"name": "", "panels": []})
+    response = client.post("/api/dashboards", json={"name": "", "panels": []})
 
     assert response.status_code == 422
 
@@ -110,4 +116,4 @@ def test_keeps_dashboards_across_restarts(
     created = create(client)
 
     with TestClient(create_app(settings)) as restarted:
-        assert restarted.get(f"/dashboards/{created['id']}").status_code == 200
+        assert restarted.get(f"/api/dashboards/{created['id']}").status_code == 200

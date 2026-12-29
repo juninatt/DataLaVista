@@ -3,7 +3,7 @@ from fastapi.testclient import TestClient
 
 
 def test_returns_columns_and_rows(client: TestClient) -> None:
-    response = client.get("/datasets/weather-stations")
+    response = client.get("/api/datasets/weather-stations")
 
     assert response.status_code == 200
     body = response.json()
@@ -39,7 +39,7 @@ def test_returns_columns_and_rows(client: TestClient) -> None:
 def test_pages_rows(
     client: TestClient, query: str, expected_samples: list[int]
 ) -> None:
-    body = client.get(f"/datasets/weather-stations{query}").json()
+    body = client.get(f"/api/datasets/weather-stations{query}").json()
 
     assert [row["samples"] for row in body["rows"]] == expected_samples
     assert body["total_rows"] == 3
@@ -47,11 +47,11 @@ def test_pages_rows(
 
 @pytest.mark.parametrize("query", ["?limit=-1", "?offset=-1"])
 def test_rejects_negative_paging(client: TestClient, query: str) -> None:
-    assert client.get(f"/datasets/weather-stations{query}").status_code == 422
+    assert client.get(f"/api/datasets/weather-stations{query}").status_code == 422
 
 
 def test_unknown_source_is_not_found(client: TestClient) -> None:
-    response = client.get("/datasets/nope")
+    response = client.get("/api/datasets/nope")
 
     assert response.status_code == 404
     assert "No source with id 'nope'" in response.json()["detail"]
@@ -64,7 +64,7 @@ def test_unknown_source_is_not_found(client: TestClient) -> None:
 def test_unreadable_source_is_unprocessable(
     client: TestClient, source_id: str, message: str
 ) -> None:
-    response = client.get(f"/datasets/{source_id}")
+    response = client.get(f"/api/datasets/{source_id}")
 
     assert response.status_code == 422
     assert message in response.json()["detail"]

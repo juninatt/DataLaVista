@@ -2,7 +2,7 @@ from fastapi.testclient import TestClient
 
 
 def test_lists_all_sources_including_unreadable_ones(client: TestClient) -> None:
-    response = client.get("/sources")
+    response = client.get("/api/sources")
 
     assert response.status_code == 200
     assert response.json() == [

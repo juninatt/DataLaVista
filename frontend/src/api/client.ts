@@ -28,20 +28,20 @@ export class ApiError extends Error {
 
 const api = createClient<paths>({
   // Absolute, so requests also work outside the browser (in tests).
-  baseUrl: `${window.location.origin}/api`,
+  baseUrl: window.location.origin,
   // Looked up on every call rather than captured once, so test tools that
   // replace fetch (MSW) see the requests.
   fetch: (request) => globalThis.fetch(request),
 })
 
 export async function fetchSources(): Promise<SourceSummary[]> {
-  const { data, error, response } = await api.GET('/sources')
+  const { data, error, response } = await api.GET('/api/sources')
   if (data === undefined) throw toApiError(response, error)
   return data
 }
 
 export async function fetchDataset(sourceId: string): Promise<DatasetResponse> {
-  const { data, error, response } = await api.GET('/datasets/{source_id}', {
+  const { data, error, response } = await api.GET('/api/datasets/{source_id}', {
     params: { path: { source_id: sourceId } },
   })
   if (data === undefined) throw toApiError(response, error)
@@ -49,14 +49,14 @@ export async function fetchDataset(sourceId: string): Promise<DatasetResponse> {
 }
 
 export async function fetchDashboards(): Promise<DashboardSummary[]> {
-  const { data, error, response } = await api.GET('/dashboards')
+  const { data, error, response } = await api.GET('/api/dashboards')
   if (data === undefined) throw toApiError(response, error)
   return data
 }
 
 export async function fetchDashboard(id: number): Promise<Dashboard> {
   const { data, error, response } = await api.GET(
-    '/dashboards/{dashboard_id}',
+    '/api/dashboards/{dashboard_id}',
     {
       params: { path: { dashboard_id: id } },
     },
@@ -68,7 +68,7 @@ export async function fetchDashboard(id: number): Promise<Dashboard> {
 export async function createDashboard(
   input: DashboardInput,
 ): Promise<Dashboard> {
-  const { data, error, response } = await api.POST('/dashboards', {
+  const { data, error, response } = await api.POST('/api/dashboards', {
     body: input,
   })
   if (data === undefined) throw toApiError(response, error)
@@ -80,7 +80,7 @@ export async function replaceDashboard(
   input: DashboardInput,
 ): Promise<Dashboard> {
   const { data, error, response } = await api.PUT(
-    '/dashboards/{dashboard_id}',
+    '/api/dashboards/{dashboard_id}',
     {
       params: { path: { dashboard_id: id } },
       body: input,
@@ -91,9 +91,12 @@ export async function replaceDashboard(
 }
 
 export async function deleteDashboard(id: number): Promise<void> {
-  const { error, response } = await api.DELETE('/dashboards/{dashboard_id}', {
-    params: { path: { dashboard_id: id } },
-  })
+  const { error, response } = await api.DELETE(
+    '/api/dashboards/{dashboard_id}',
+    {
+      params: { path: { dashboard_id: id } },
+    },
+  )
   if (!response.ok) throw toApiError(response, error)
 }
 

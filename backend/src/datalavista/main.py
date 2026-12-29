@@ -4,7 +4,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from importlib.metadata import version
 
-from fastapi import FastAPI
+from fastapi import APIRouter, FastAPI
 
 from datalavista.api import dashboards, datasets, health, sources
 from datalavista.catalog import Catalog
@@ -40,11 +40,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         summary="Tabular data from configurable sources, served over HTTP.",
         version=version("datalavista"),
         lifespan=lifespan,
+        # Everything the backend answers itself is under /api, documentation
+        # included, so its addresses never clash with the frontend's pages.
+        docs_url="/api/docs",
+        redoc_url="/api/redoc",
+        openapi_url="/api/openapi.json",
     )
-    app.include_router(health.router)
-    app.include_router(sources.router)
-    app.include_router(datasets.router)
-    app.include_router(dashboards.router)
+    api = APIRouter(prefix="/api")
+    api.include_router(health.router)
+    api.include_router(sources.router)
+    api.include_router(datasets.router)
+    api.include_router(dashboards.router)
+    app.include_router(api)
     return app
 
 

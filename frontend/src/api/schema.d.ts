@@ -4,7 +4,7 @@
  */
 
 export interface paths {
-    "/health": {
+    "/api/health": {
         parameters: {
             query?: never;
             header?: never;
@@ -12,7 +12,7 @@ export interface paths {
             cookie?: never;
         };
         /** Get Health */
-        get: operations["get_health_health_get"];
+        get: operations["get_health_api_health_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -21,7 +21,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/sources": {
+    "/api/sources": {
         parameters: {
             query?: never;
             header?: never;
@@ -32,7 +32,7 @@ export interface paths {
          * List Sources
          * @description List all configured sources, including ones that currently fail to read.
          */
-        get: operations["list_sources_sources_get"];
+        get: operations["list_sources_api_sources_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -41,7 +41,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/datasets/{source_id}": {
+    "/api/datasets/{source_id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -52,7 +52,7 @@ export interface paths {
          * Get Dataset
          * @description Return the columns and rows of a source; `total_rows` counts all rows.
          */
-        get: operations["get_dataset_datasets__source_id__get"];
+        get: operations["get_dataset_api_datasets__source_id__get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -61,7 +61,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/dashboards": {
+    "/api/dashboards": {
         parameters: {
             query?: never;
             header?: never;
@@ -72,17 +72,17 @@ export interface paths {
          * List Dashboards
          * @description List all dashboards, sorted by name.
          */
-        get: operations["list_dashboards_dashboards_get"];
+        get: operations["list_dashboards_api_dashboards_get"];
         put?: never;
         /** Create Dashboard */
-        post: operations["create_dashboard_dashboards_post"];
+        post: operations["create_dashboard_api_dashboards_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/dashboards/{dashboard_id}": {
+    "/api/dashboards/{dashboard_id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -93,15 +93,15 @@ export interface paths {
          * Get Dashboard
          * @description Return a dashboard with its panels, in order.
          */
-        get: operations["get_dashboard_dashboards__dashboard_id__get"];
+        get: operations["get_dashboard_api_dashboards__dashboard_id__get"];
         /**
          * Replace Dashboard
          * @description Replace a dashboard's name and all of its panels.
          */
-        put: operations["replace_dashboard_dashboards__dashboard_id__put"];
+        put: operations["replace_dashboard_api_dashboards__dashboard_id__put"];
         post?: never;
         /** Delete Dashboard */
-        delete: operations["delete_dashboard_dashboards__dashboard_id__delete"];
+        delete: operations["delete_dashboard_api_dashboards__dashboard_id__delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -279,7 +279,7 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    get_health_health_get: {
+    get_health_api_health_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -299,7 +299,7 @@ export interface operations {
             };
         };
     };
-    list_sources_sources_get: {
+    list_sources_api_sources_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -319,7 +319,7 @@ export interface operations {
             };
         };
     };
-    get_dataset_datasets__source_id__get: {
+    get_dataset_api_datasets__source_id__get: {
         parameters: {
             query?: {
                 /** @description Maximum rows to return; all if omitted */
@@ -360,7 +360,7 @@ export interface operations {
             };
         };
     };
-    list_dashboards_dashboards_get: {
+    list_dashboards_api_dashboards_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -380,7 +380,7 @@ export interface operations {
             };
         };
     };
-    create_dashboard_dashboards_post: {
+    create_dashboard_api_dashboards_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -411,7 +411,7 @@ export interface operations {
             };
         };
     };
-    get_dashboard_dashboards__dashboard_id__get: {
+    get_dashboard_api_dashboards__dashboard_id__get: {
         parameters: {
             query?: never;
             header?: never;
@@ -449,7 +449,7 @@ export interface operations {
             };
         };
     };
-    replace_dashboard_dashboards__dashboard_id__put: {
+    replace_dashboard_api_dashboards__dashboard_id__put: {
         parameters: {
             query?: never;
             header?: never;
@@ -489,7 +489,7 @@ export interface operations {
             };
         };
     };
-    delete_dashboard_dashboards__dashboard_id__delete: {
+    delete_dashboard_api_dashboards__dashboard_id__delete: {
         parameters: {
             query?: never;
             header?: never;
